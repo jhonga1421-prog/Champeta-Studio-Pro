@@ -35,6 +35,7 @@ target_sources(ChampetaStudioPro PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
 )
+juce_generate_juce_header(ChampetaStudioPro)
 
 target_compile_definitions(ChampetaStudioPro PUBLIC
     JUCE_WEB_BROWSER=0
