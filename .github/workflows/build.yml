@@ -1,4 +1,4 @@
-name: Build Champeta Studio Pro (VST3 / AU)
+name: Build Champeta Studio Pro (Windows VST3)
 
 on:
   push:
@@ -7,16 +7,7 @@ on:
 
 jobs:
   build:
-    strategy:
-      matrix:
-        include:
-          - os: windows-latest
-            artifact_name: ChampetaStudioPro-Windows-VST3
-            plugin_path: build/ChampetaStudioPro_artefacts/Release/VST3
-          - os: macos-latest
-            artifact_name: ChampetaStudioPro-macOS-VST3-AU
-            plugin_path: build/ChampetaStudioPro_artefacts/Release
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
 
     steps:
       - name: Checkout repository
@@ -25,11 +16,11 @@ jobs:
       - name: Configure CMake
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release
 
-      - name: Build VST3 / AU / Standalone
-        run: cmake --build build --config Release --parallel
+      - name: Build VST3
+        run: cmake --build build --config Release --target ChampetaStudioPro_VST3 --parallel
 
-      - name: Upload compiled plugin
+      - name: Upload Windows VST3
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.artifact_name }}
-          path: ${{ matrix.plugin_path }}
+          name: ChampetaStudioPro-Windows-VST3
+          path: build/ChampetaStudioPro_artefacts/Release/VST3
